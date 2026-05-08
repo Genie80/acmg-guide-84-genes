@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACMG SF v3.3 — Clinical Action Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,700&display=swap" rel="stylesheet">
+<style>
+/* ── Variables ── */
+:root {
+  --hh: 56px;          /* header height */
+  --sw: 220px;         /* sidebar width */
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface2: #f0f3f6;
+  --border: #d0d7de;
+  --border2: #e4e8ec;
+  --text: #1a1f2e;
+  --text2: #4b5563;
+  --text3: #8c959f;
+  --accent: #0969da;
+  --accent2: #0550ae;
+  --red: #cf222e;
+  --red-bg: rgba(207,34,46,.06);
+  --red-border: rgba(207,34,46,.22);
+  --orange: #bc4c00;
+  --orange-bg: rgba(188,76,0,.07);
+  --green: #1a7f37;
+  --green-bg: rgba(26,127,55,.07);
+  --blue-bg: rgba(9,105,218,.06);
+  --blue-border: rgba(9,105,218,.22);
+  --purple: #6639ba;
+  --purple-bg: rgba(102,57,186,.07);
+  --purple-border: rgba(102,57,186,.22);
+  --radius: 7px;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,.08);
+  --shadow: 0 4px 16px rgba(0,0,0,.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ═══════════ HEADER ═══════════ */
+.site-header {
+  position: sticky; top: 0; z-index: 200;
+  height: var(--hh);
+  background: rgba(246,248,250,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.logo {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap; flex-shrink: 0;
+}
+.logo-3b { font-size: .95rem; font-weight: 700; color: var(--accent2); }
+.logo-div { color: var(--border); font-size: 1.1rem; font-weight: 200; }
+.logo-name { font-size: .9rem; font-weight: 600; color: var(--text); letter-spacing: -.01em; }
+.logo-badge {
+  font-size: .62rem; font-weight: 600;
+  background: var(--accent2); color: #fff;
+  padding: 2px 6px; border-radius: 4px; letter-spacing: .04em;
+}
+.logo-new {
+  font-size: .6rem; font-weight: 600;
+  background: var(--orange); color: #fff;
+  padding: 2px 6px; border-radius: 3px; letter-spacing: .03em;
+}
+.header-right {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 10px;
+}
+.stat-pill {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .68rem; color: var(--text3);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 3px 10px;
+  display: flex; align-items: center; gap: 4px;
+}
+.stat-pill strong { color: var(--text); font-weight: 600; }
+.lang-toggle { display: flex; gap: 3px; }
+.lang-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .72rem; font-weight: 500;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 5px; color: var(--text3);
+  padding: 4px 9px; cursor: pointer; transition: all .15s;
+}
+.lang-btn.active { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+
+/* ═══════════ LAYOUT ═══════════ */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sw) 1fr;
+  min-height: calc(100vh - var(--hh));
+}
+
+/* ═══════════ SIDEBAR ═══════════ */
+.sidebar {
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky; top: var(--hh);
+  height: calc(100vh - var(--hh));
+  overflow-y: auto; padding: 16px 0;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+.sb-cat {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .64rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text3); padding: 12px 16px 5px;
+}
+.sb-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 16px;
+  font-size: .82rem; color: var(--text2);
+  cursor: pointer; border: none; background: none;
+  text-align: left; width: 100%;
+  border-left: 2px solid transparent;
+  transition: all .13s;
+}
+.sb-link:hover { background: var(--bg); color: var(--text); }
+.sb-link.active { color: var(--accent); background: var(--blue-bg); border-left-color: var(--accent); }
+.sb-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.d-red { background: var(--red); }
+.d-blue { background: #0969da; }
+.d-green { background: var(--green); }
+.d-orange { background: var(--orange); }
+.d-purple { background: var(--purple); }
+
+/* ═══════════ MAIN ═══════════ */
+.main { padding: 28px 36px; min-width: 0; }
+
+/* ── Search area ── */
+.search-area {
+  margin-bottom: 32px;
+}
+.search-wrap {
+  position: relative; max-width: 640px;
+}
+.search-icon {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  color: var(--text3); pointer-events: none; font-size: .95rem;
+}
+.search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-size: .92rem;
+  padding: 10px 38px 10px 38px;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .15s, box-shadow .15s;
+}
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(9,105,218,.12);
+}
+.search-input::placeholder { color: var(--text3); }
+.search-clear {
+  position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: var(--text3);
+  cursor: pointer; font-size: 1rem; line-height: 1;
+  display: none; padding: 2px;
+  transition: color .13s;
+}
+.search-clear:hover { color: var(--text); }
+.search-clear.visible { display: block; }
+.search-disclaimer {
+  margin-top: 10px; padding: 0 2px;
+  font-size: .72rem; color: var(--text3); line-height: 1.8;
+  transition: opacity .2s;
+}
+.search-disclaimer br + * { margin-top: 1px; }
+
+/* ── Autocomplete ── */
+.autocomplete {
+  position: absolute; top: calc(100% + 5px); left: 0; right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 300; max-height: 300px; overflow-y: auto;
+  display: none;
+}
+.autocomplete.open { display: block; }
+.ac-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px; cursor: pointer;
+  border-bottom: 1px solid var(--border2);
+  transition: background .1s;
+}
+.ac-item:last-child { border-bottom: none; }
+.ac-item:hover, .ac-item.focused { background: var(--bg); }
+.ac-gene { font-family:'IBM Plex Mono',monospace; font-size:.82rem; font-weight:600; color:var(--accent); min-width:80px; }
+.ac-disease { font-size:.8rem; color:var(--text2); flex:1; }
+.ac-cat { font-size:.68rem; color:var(--text3); font-family:'IBM Plex Mono',monospace; }
+.ac-new { font-size:.62rem; background:var(--orange); color:#fff; padding:1px 5px; border-radius:3px; font-family:'IBM Plex Mono',monospace; }
+
+/* ── Results banner ── */
+.results-banner {
+  display: none; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 14px;
+  font-size: .85rem; color: var(--text2);
+  margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.results-banner.visible { display: flex; }
+.results-banner strong { color: var(--accent); }
+.clear-btn {
+  margin-left: auto; background: none; border: 1px solid var(--border);
+  border-radius: 5px; color: var(--text3); font-size: .75rem;
+  padding: 3px 10px; cursor: pointer;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  transition: all .13s;
+}
+.clear-btn:hover { border-color: var(--accent); color: var(--text); }
+
+/* ── No results ── */
+.no-results { display: none; text-align: center; padding: 48px 20px; }
+.no-results.visible { display: block; }
+.no-results-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.no-results h3 { font-size: 1rem; color: var(--text2); margin-bottom: 6px; }
+.no-results p { font-size: .84rem; color: var(--text3); }
+
+/* ═══════════ SECTION ═══════════ */
+/* ── Column widths — fixed globally via colgroup ── */
+.col-genes    { width: 280px; }   /* genes can stack multiple tags */
+.col-disease  { width: 260px; }   /* fixed, not greedy */
+.col-age      { width: 88px; }
+.col-priority { width: 128px; }
+.col-action   { width: 76px; }
+
+/* ── Section header row (inside tbody) ── */
+.sec-header-row td { padding: 0; border-bottom: none; }
+.sec-header-row.hidden-row { display: none; }
+.sec-header-inner {
+  display: flex; align-items: center; gap: 10px;
+  padding: 28px 12px 10px;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg);
+}
+.section-emoji { font-size: 1.15rem; }
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem; font-weight: 700; color: var(--text);
+  display: inline;
+}
+.section-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .67rem; color: var(--text3);
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 4px;
+  margin-left: auto;
+}
+
+/* ═══════════ GENE TABLE ═══════════ */
+.gene-table {
+  width: 100%; border-collapse: collapse;
+  margin-bottom: 0;
+}
+.gene-table thead th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .67rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--text3);
+  padding: 9px 12px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+  position: sticky; top: var(--hh); z-index: 10;
+  box-shadow: 0 1px 0 var(--border);
+}
+.gene-table tbody tr {
+  border-bottom: 1px solid var(--border2);
+  cursor: pointer;
+  transition: background .12s;
+}
+.gene-table tbody tr:last-child { border-bottom: none; }
+.gene-table tbody tr:hover { background: rgba(9,105,218,.03); }
+.gene-table tbody tr.expanded-row { background: rgba(9,105,218,.04); }
+.gene-table tbody tr.hidden-row { display: none; }
+
+.gene-table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+  font-size: .84rem; color: var(--text2);
+}
+.td-genes {
+  display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+  min-width: 160px;
+}
+.gene-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .75rem; font-weight: 500;
+  background: var(--blue-bg);
+  border: 1px solid var(--blue-border);
+  color: var(--accent);
+  padding: 1px 7px; border-radius: 4px;
+  white-space: nowrap;
+}
+.gene-tag.new-gene {
+  background: rgba(188,76,0,.08);
+  border-color: rgba(188,76,0,.3);
+  color: var(--orange);
+}
+.gene-tag.new-gene::after { content: ' ★'; font-size: .6rem; }
+.td-disease { font-size: .86rem; font-weight: 500; color: var(--text); min-width: 220px; }
+.td-age {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .72rem; color: var(--text3);
+  white-space: nowrap;
+}
+.td-urgency { white-space: nowrap; }
+.urgency-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .68rem; font-weight: 600;
+  border-radius: 4px; padding: 2px 8px;
+}
+.u-high { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red); }
+.u-med  { background: var(--orange-bg); border: 1px solid rgba(188,76,0,.25); color: var(--orange); }
+.u-std  { background: var(--blue-bg); border: 1px solid var(--blue-border); color: var(--accent); }
+.td-expand { text-align: center; padding: 8px 10px; }
+.expand-btn {
+  background: none; border: 1px solid var(--border);
+  border-radius: 5px; color: var(--text3);
+  cursor: pointer; font-size: .78rem; padding: 3px 10px;
+  transition: all .13s;
+  white-space: nowrap; width: 100%;
+}
+.expand-btn:hover { border-color: var(--accent); color: var(--accent); }
+.expand-btn.open { background: var(--blue-bg); border-color: var(--accent); color: var(--accent); }
+
+/* ── Detail row ── */
+.detail-row td {
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+.detail-row.hidden-row { display: none; }
+.detail-inner {
+  padding: 20px 24px;
+  background: var(--surface2);
+  border-top: 1px solid var(--border2);
+}
+.warn-box {
+  background: rgba(207,34,46,.05);
+  border: 1px solid var(--red-border);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: .83rem; color: var(--text); line-height: 1.6;
+  margin-bottom: 16px;
+}
+.warn-box strong { color: var(--red); }
+.detail-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 760px) { .detail-cols { grid-template-columns: 1fr; } }
+.detail-section { margin-bottom: 16px; }
+.detail-lbl {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .66rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 7px;
+}
+.detail-txt { font-size: .84rem; line-height: 1.65; color: var(--text2); }
+.surv-table { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: 6px; }
+.surv-table th {
+  background: var(--surface); color: var(--text3);
+  font-family: 'IBM Plex Mono', monospace; font-size: .65rem;
+  font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+  padding: 6px 10px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.surv-table td { padding: 6px 10px; border-bottom: 1px solid var(--border2); color: var(--text2); vertical-align: top; line-height: 1.45; }
+.surv-table tr:last-child td { border-bottom: none; }
+.surv-table td:first-child { color: var(--text); font-weight: 500; }
+.drug-chip {
+  display: inline-block; font-family: 'IBM Plex Mono', monospace;
+  font-size: .69rem; background: var(--purple-bg); border: 1px solid var(--purple-border);
+  color: var(--purple); padding: 2px 6px; border-radius: 4px; margin: 2px 2px;
+}
+.drug-chip.contra { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+.ref-line {
+  margin-top: 14px; padding-top: 10px;
+  border-top: 1px solid var(--border2);
+  font-size: .72rem; color: var(--text3); font-style: italic;
+}
+
+
+/* ── Red flags / ED protocol static tables ── */
+.static-section { margin-top: 36px; }
+.static-section .section-header { margin-bottom: 12px; }
+.static-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .main { padding: 16px; }
+}
+@media (max-width: 580px) { .main { padding: 12px; } }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── KO/EN ── */
+[data-en] { display: none; }
+body.lang-en [data-ko] { display: none; }
+body.lang-en [data-en] { display: inline; }
+.section-title[data-ko], .section-title[data-en] { display: block; }
+body.lang-en .section-title[data-ko] { display: none; }
+body.lang-en .section-title[data-en] { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <div class="logo">
+    <span class="logo-3b">3billion</span>
+    <span class="logo-div">|</span>
+    <span class="logo-name">ACMG SF</span>
+    <span class="logo-badge">v3.3</span>
+    <span class="logo-new">84 genes</span>
+  </div>
+  <div class="header-right">
+    <div class="stat-pill"><strong>84</strong>&nbsp;genes</div>
+    <div class="stat-pill"><strong>5</strong>&nbsp;categories</div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnKo" onclick="setLang('ko')">KO</button>
+      <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══ LAYOUT ══ -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sb-cat">Categories</div>
+    <button class="sb-link active" onclick="scrollToSec('sec-cancer',this)">
+      <span class="sb-dot d-red"></span>
+      <span data-ko>유전성 암 증후군</span><span data-en>Hereditary Cancer</span>
+    </button>
+    <button class="sb-link" onclick="scrollToSec('sec-cardio',this)">
+      <span class="sb-dot d-blue"></span>
+      <span data-ko>심혈관계 질환</span><span data-en>Cardiovascular</span>
+    </button>
+    <button class="sb-link" onclick="scrollToSec('sec-lipid',this)">
+      <span class="sb-dot d-green"></span>
+      <span data-ko>지질/혈관 질환</span><span data-en>Lipid/Vascular</span>
+    </button>
+    <button class="sb-link" onclick="scrollToSec('sec-pharma',this)">
+      <span class="sb-dot d-orange"></span>
+      <span data-ko>약물유전학/수술</span><span data-en>Pharmacogenomics</span>
+    </button>
+    <button class="sb-link" onclick="scrollToSec('sec-meta',this)">
+      <span class="sb-dot d-purple"></span>
+      <span data-ko>대사/희귀 질환</span><span data-en>Metabolic & Rare</span>
+    </button>
+    <div class="sb-cat" style="margin-top:8px;" data-ko>빠른 이동</div>
+    <div class="sb-cat" style="margin-top:8px;" data-en>Quick Jump</div>
+    <button class="sb-link" onclick="scrollToSec('sec-redflags',this)">
+      🚨 <span data-ko>응급 증상</span><span data-en>Red Flags</span>
+    </button>
+    <button class="sb-link" onclick="scrollToSec('sec-ed',this)">
+      🏥 <span data-ko>응급실 프로토콜</span><span data-en>ED Protocol</span>
+    </button>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Search area -->
+    <div class="search-area">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" type="text" id="searchInput"
+               placeholder="유전자명 또는 질환명으로 검색… (예: BRCA1, 린치, PLN)"
+               autocomplete="off" spellcheck="false">
+        <button class="search-clear" id="searchClear" title="지우기">✕</button>
+        <div class="autocomplete" id="autocomplete"></div>
+      </div>
+      <p class="search-disclaimer">
+        <span data-ko>본 가이드는 ACMG ACT Sheets, GeneReviews®, NCCN Guidelines, CPIC 가이드라인, ESC Guidelines 2023을 기반으로 국내 임상 환경에 맞게 작성되었습니다.<br>의료 판단은 반드시 임상 상황과 최신 가이드라인을 종합하여 전문가가 수행하여야 합니다.<br>· 발행일: 2026년 4월 27일&nbsp;&nbsp;·&nbsp;&nbsp;발행인: 3billion</span>
+        <span data-en>Based on ACMG ACT Sheets, GeneReviews®, NCCN Guidelines, CPIC Guidelines, and ESC Guidelines 2023.<br>All clinical decisions must be made by qualified professionals.<br>· Published: April 27, 2026&nbsp;&nbsp;·&nbsp;&nbsp;Publisher: 3billion</span>
+      </p>
+    </div>
+
+    <!-- Results banner -->
+    <div class="results-banner" id="resultsBanner">
+      <span>🔎</span>
+      <span id="resultsText"></span>
+      <button class="clear-btn" onclick="clearSearch()">
+        <span data-ko>초기화</span><span data-en>Clear</span>
+      </button>
+    </div>
+
+    <!-- No results -->
+    <div class="no-results" id="noResults">
+      <div class="no-results-icon">🔬</div>
+      <h3 data-ko>검색 결과가 없습니다</h3>
+      <h3 data-en>No results found</h3>
+      <p data-ko>다른 유전자명 또는 질환명으로 검색해보세요</p>
+      <p data-en>Try a different gene name or disease term</p>
+    </div>
+
+    <!-- Gene tables rendered by JS -->
+    <div id="geneContent"></div>
+
+    <!-- Red Flags -->
+    <div class="static-section" id="sec-redflags">
+      <div class="section-header">
+        <span class="section-emoji">🚨</span>
+        <div class="section-title">
+          <span data-ko>즉시 응급실 내원 — Red Flags</span>
+          <span data-en>Immediate ED Visit — Red Flags</span>
+        </div>
+      </div>
+      <div class="static-card">
+        <table class="surv-table" style="margin:0;">
+          <thead><tr>
+            <th data-ko>분류</th><th data-en>Category</th>
+            <th data-ko>즉시 응급 증상</th><th data-en>Emergency Symptoms</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td data-ko>심혈관/지질</td><td data-en>Cardiovascular/Lipid</td>
+              <td data-ko>원인 불명의 실신 · 젊은 나이의 갑작스러운 흉통</td>
+              <td data-en>Unexplained syncope · Sudden chest pain in young patients</td>
+            </tr>
+            <tr>
+              <td data-ko>혈관 (vEDS)</td><td data-en>Vascular (vEDS)</td>
+              <td data-ko>극심한 복통·흉통(대동맥 박리 의심) · 눈 충혈 및 돌출</td>
+              <td data-en>Severe abdominal/chest pain (suspect dissection) · Orbital congestion</td>
+            </tr>
+            <tr>
+              <td data-ko>대사</td><td data-en>Metabolic</td>
+              <td data-ko>아이가 먹지 못하는 상태 · 심한 무기력 · 의식 저하</td>
+              <td data-en>Child unable to eat · Severe lethargy · Altered consciousness</td>
+            </tr>
+            <tr>
+              <td data-ko>심근병증/ARVC/PLN</td><td data-en>Cardiomyopathy/ARVC/PLN</td>
+              <td data-ko>운동 중 실신 · 심한 두근거림 · 호흡 곤란</td>
+              <td data-en>Syncope during exercise · Severe palpitations · Dyspnea</td>
+            </tr>
+            <tr>
+              <td data-ko>부신 (X-ALD)</td><td data-en>Adrenal (X-ALD)</td>
+              <td data-ko>원인 불명의 구토·저혈압·저혈당 — 부신 위기 의심</td>
+              <td data-en>Unexplained vomiting/hypotension/hypoglycemia — suspect adrenal crisis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ED Protocol -->
+    <div class="static-section" id="sec-ed" style="margin-bottom:48px;">
+      <div class="section-header">
+        <span class="section-emoji">🏥</span>
+        <div class="section-title">
+          <span data-ko>대사질환 응급실 프로토콜 (ACADM / ACADVL / OTC)</span>
+          <span data-en>ED Protocol for Metabolic Disorders (ACADM / ACADVL / OTC)</span>
+        </div>
+      </div>
+      <div class="static-card">
+        <div style="padding:14px 18px;">
+          <div class="warn-box" style="margin-bottom:12px;">
+            <strong data-ko>⚠ 검사 결과를 기다리지 말고 즉시 조치:</strong>
+            <strong data-en>⚠ DO NOT wait for lab results — act immediately:</strong>
+            <br>
+            <span data-ko>10% 포도당(D10) 수액을 유지량의 1.5배로 즉시 정맥 주사 · 노말 셀라인 단독 절대 금지 · 금식 절대 금지</span>
+            <span data-en>Initiate D10W IV at 1.5× maintenance immediately · Never use normal saline alone · Fasting absolutely contraindicated</span>
+          </div>
+        </div>
+        <table class="surv-table" style="margin:0;">
+          <thead><tr>
+            <th data-ko>모니터링 항목</th><th data-en>Monitoring</th>
+            <th data-ko>이상 기준 / 조치</th><th data-en>Threshold / Action</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td>혈당 / Blood Glucose</td>
+              <td data-ko>&lt; 70 mg/dL → 케톤 미검출 저혈당이 특징</td>
+              <td data-en>&lt; 70 mg/dL → hypoketotic hypoglycemia is characteristic</td>
+            </tr>
+            <tr>
+              <td>혈중 암모니아 / NH₃ (OTC)</td>
+              <td data-ko>&gt; 100 mcmol/L 위험 / &gt; 200 mcmol/L 응급 투석 검토</td>
+              <td data-en>&gt; 100 mcmol/L danger / &gt; 200 mcmol/L consider emergency dialysis</td>
+            </tr>
+            <tr>
+              <td>Acylcarnitine Profile</td>
+              <td data-ko>C14:1 (VLCAD) · C8 (MCAD) 수치 상승 시 대사 불균형</td>
+              <td data-en>C14:1 (VLCAD) · C8 (MCAD) elevation indicates metabolic imbalance</td>
+            </tr>
+            <tr>
+              <td data-ko>간기능·전해질·혈가스</td><td data-en>LFTs · Electrolytes · Blood gas</td>
+              <td data-ko>전반적 대사 상태 평가</td><td data-en>Overall metabolic status assessment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const GENES = [
+  // ── Section 1: Hereditary Cancer ──────────────────────────────
+  {
+    id:'hboc', section:'cancer',
+    genes:['BRCA1','BRCA2','PALB2'],
+    disease:{ko:'유전성 유방·난소암 증후군 (HBOC)',en:'Hereditary Breast & Ovarian Cancer (HBOC)'},
+    age:{ko:'성인 중심',en:'Adult-focused'},
+    urgency:'med',
+    summary:{
+      ko:'DNA 복구 핵심 유전자. P/LP 변이 시 유방암(45~85%), 난소암(11~44%), 췌장암, 전립선암 위험 상승. PALB2 유방암 위험 35~60%.',
+      en:'Core DNA repair genes. P/LP variants increase breast cancer risk (45–85%), ovarian (11–44%), pancreatic, and prostate cancer. PALB2: breast cancer risk 35–60%.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'유방 MRI',en:'Breast MRI'},freq:{ko:'25세부터 연 1회',en:'Annually from age 25'},note:{ko:'방사선 없이 고민감도',en:'High sensitivity, no radiation'}},
+      {test:{ko:'유방촬영술 (MMG)',en:'Mammography (MMG)'},freq:{ko:'30세부터 MRI와 병행',en:'From age 30, combined with MRI'},note:{ko:'병행 시 발견율 향상',en:'Higher yield when combined'}},
+      {test:{ko:'CA-125 + 골반 초음파',en:'CA-125 + Pelvic US'},freq:{ko:'35세 이후 (RRSO 전까지)',en:'After age 35 (until RRSO)'},note:{ko:'민감도 낮아 수술 대체 불가',en:'Low sensitivity; cannot replace surgery'}},
+    ],
+    treatment:{
+      ko:'예방적 난소난관 절제술(RRSO): 35~45세 — 난소암 위험 90% 이상 감소\n예방적 유방 절제술(RRM): 고위험군 선택\nPARP 억제제: 올라파립(Olaparib), 니라파립(Niraparib)',
+      en:'RRSO: age 35–45 — reduces ovarian cancer risk ≥ 90%\nRisk-reducing mastectomy (RRM): selected high-risk patients\nPARP inhibitors: Olaparib, Niraparib'
+    },
+    drugs:[{name:'Olaparib',type:'parp'},{name:'Niraparib',type:'parp'}],
+    ref:'GeneReviews®: BRCA1/2 (NBK1247) | NCCN: Breast/Ovarian/Pancreatic'
+  },
+  {
+    id:'lynch', section:'cancer',
+    genes:['MLH1','MSH2','MSH6','PMS2','EPCAM'],
+    disease:{ko:'린치 증후군 (Lynch Syndrome)',en:'Lynch Syndrome'},
+    age:{ko:'성인 중심',en:'Adult-focused'},
+    urgency:'med',
+    summary:{
+      ko:'DNA 복제 오류 교정(MMR) 유전자. 대장암(25~80%), 자궁내막암(25~60%), 위암·난소암·요로암 위험 증가. 암세포 MSI-H 특성.',
+      en:'DNA mismatch repair (MMR) genes. Colorectal cancer (25–80%), endometrial (25–60%), gastric, ovarian, urinary tract cancers. Tumors show MSI-H.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'대장내시경',en:'Colonoscopy'},freq:{ko:'20~25세부터 매 1~2년',en:'From age 20–25, every 1–2 years'},note:{ko:'일반인 10년 주기 대비 매우 짧음',en:'Much shorter than general population'}},
+      {test:{ko:'자궁내막 생검 (여성)',en:'Endometrial biopsy (F)'},freq:{ko:'30~35세부터 연 1회',en:'From age 30–35, annually'},note:''},
+      {test:{ko:'상부 위장관 내시경',en:'Upper GI endoscopy'},freq:{ko:'30~35세부터 2~3년 주기 (MLH1, MSH2 중심)',en:'From age 30–35, every 2–3 years (MLH1, MSH2)'},note:''},
+    ],
+    treatment:{
+      ko:'면역관문 억제제: 펨브롤리주맙(Pembrolizumab/키트루다), 니볼루맙(Nivolumab/옵디보)\n적응증: MSI-H 양성 대장암, 자궁내막암 등 린치 관련 고형암',
+      en:'Immune checkpoint inhibitors: Pembrolizumab (Keytruda), Nivolumab (Opdivo)\nIndication: MSI-H colorectal, endometrial, and other Lynch-associated solid tumors'
+    },
+    drugs:[{name:'Pembrolizumab',type:'immunotherapy'},{name:'Nivolumab',type:'immunotherapy'}],
+    ref:'GeneReviews®: Lynch Syndrome (NBK1211) | NCCN: Colorectal/Endometrial/Gastric'
+  },
+  {
+    id:'fap', section:'cancer',
+    genes:['APC','MUTYH'],
+    disease:{ko:'대장 용종증 (FAP / MAP)',en:'Colorectal Polyposis (FAP / MAP)'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'med',
+    summary:{
+      ko:'APC: 10대~20대부터 수백~수천 개 용종 발생, 치료 없이 거의 100% 대장암 진행. MUTYH 양대립유전자 변이: Attenuated FAP.',
+      en:'APC: hundreds to thousands of polyps from teens/20s; nearly 100% progress to colorectal cancer. MUTYH biallelic: attenuated FAP.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'대장내시경 (APC)',en:'Colonoscopy (APC)'},freq:{ko:'10~15세부터 연 1회',en:'Annually from age 10–15'},note:{ko:'용종 수 급증 시점 포착',en:'Capture onset of polyp proliferation'}},
+      {test:{ko:'대장내시경 (MUTYH)',en:'Colonoscopy (MUTYH)'},freq:{ko:'25세부터 1~3년 주기',en:'Every 1–3 years from age 25'},note:''},
+    ],
+    treatment:{
+      ko:'용종 수백 개 이상 또는 내시경 관리 불가 시 대장 전절제술 검토\n셀레콕시브(Celecoxib): 보조 요법으로 절제술 시기 지연',
+      en:'Total colectomy if polyp burden unmanageable\nCelecoxib: adjunctive therapy to delay surgery'
+    },
+    drugs:[{name:'Celecoxib',type:'adjunct'}],
+    ref:'GeneReviews®: APC-Associated Polyposis (NBK1345) | GeneReviews®: MUTYH-Associated Polyposis (NBK301905)'
+  },
+  {
+    id:'tp53', section:'cancer',
+    genes:['TP53'],
+    disease:{ko:'리-프라우메니 증후군 (Li-Fraumeni)',en:'Li-Fraumeni Syndrome'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'high',
+    summary:{
+      ko:"세포의 '수문장' 유전자. 육종, 유방암, 뇌종양, 부신피질암 등 평생 70~90% 다발성 암 위험. 소아기부터 발병 가능.",
+      en:"'Guardian of the genome.' Lifetime 70–90% risk of multiple cancers: sarcoma, breast, brain, adrenocortical. Onset possible in childhood."
+    },
+    warn:{ko:'TP53 보유자는 방사선에 의한 2차 암 위험이 극도로 높습니다. CT 및 방사선 치료 절대금기. 모든 스크리닝은 MRI/초음파로 대체.',
+         en:'TP53 carriers: extremely high risk of radiation-induced secondary malignancies. CT and radiation therapy absolutely contraindicated. All screening must use MRI/ultrasound.'},
+    screening:[
+      {test:{ko:'전신 MRI (WBMRI)',en:'Whole-Body MRI (WBMRI)'},freq:{ko:'연 1회 (0세 즉시)',en:'Annually (from birth)'},note:{ko:'소아영상의학 전문 상급병원 필수',en:'Pediatric radiology tertiary center mandatory'}},
+      {test:{ko:'뇌 MRI',en:'Brain MRI'},freq:{ko:'연 1회',en:'Annually'},note:''},
+      {test:{ko:'복부 초음파',en:'Abdominal ultrasound'},freq:{ko:'매 3~4개월',en:'Every 3–4 months'},note:''},
+      {test:{ko:'유방 MRI (여성)',en:'Breast MRI (F)'},freq:{ko:'20세부터 연 1회',en:'Annually from age 20'},note:''},
+    ],
+    treatment:{ko:'조기 발견이 최선의 치료. 방사선 치료 최소화.',en:'Early detection is the best treatment. Minimize radiation therapy.'},
+    drugs:[],
+    ref:'GeneReviews®: Li-Fraumeni Syndrome (NBK1311) | NCCN: Li-Fraumeni Syndrome'
+  },
+  {
+    id:'men', section:'cancer',
+    genes:['MEN1','RET','MAX','SDHAF2','SDHB','SDHC','SDHD','TMEM127','VHL'],
+    disease:{ko:'내분비 종양 (MEN / 부신경절종 / VHL)',en:'Endocrine Tumors (MEN / Paraganglioma / VHL)'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'high',
+    summary:{
+      ko:'RET Codon 634/918: 영아기 내 갑상선 전절제술 강력 권고. VHL: 5세부터 안과 검진, 15세부터 복부 MRI. 셀퍼카티닙, 벨주티판 표적 치료.',
+      en:'RET Codon 634/918: prophylactic total thyroidectomy in infancy strongly recommended. VHL: fundoscopy from age 5, abdominal MRI from age 15. Targeted: selpercatinib, belzutifan.'
+    },
+    warn:{ko:'RET Codon 634, 918 (Highest Risk): 1세 미만 내 예방적 갑상선 전절제술을 강력 권고합니다.',
+         en:'RET Codon 634, 918 (Highest Risk): prophylactic total thyroidectomy before age 1 is strongly recommended.'},
+    screening:[
+      {test:{ko:'혈청 칼시토닌 + 목 초음파 (RET)',en:'Calcitonin + Neck US (RET)'},freq:{ko:'전 연령 매년',en:'All ages, annually'},note:''},
+      {test:{ko:'안과 검진 (VHL)',en:'Ophthalmology (VHL)'},freq:{ko:'5세부터',en:'From age 5'},note:''},
+      {test:{ko:'복부 MRI (VHL)',en:'Abdominal MRI (VHL)'},freq:{ko:'15세부터 연 1회',en:'Annually from age 15'},note:{ko:'신장암·췌장 종양 감시',en:'Renal & pancreatic tumor surveillance'}},
+    ],
+    treatment:{
+      ko:'RET: 셀퍼카티닙(Selpercatinib/레데브모), 프랄세티닙(Pralsetinib/가브레토)\nVHL: 벨주티판(Belzutifan/웰리레그) — HIF-2α 차단',
+      en:'RET: Selpercatinib (Retevmo), Pralsetinib (Gavreto)\nVHL: Belzutifan (Welireg) — HIF-2α inhibition'
+    },
+    drugs:[{name:'Selpercatinib',type:'targeted'},{name:'Pralsetinib',type:'targeted'},{name:'Belzutifan',type:'targeted'}],
+    ref:'GeneReviews®: MEN Type 2 (NBK1257) | GeneReviews®: VHL Disease (NBK1436) | GeneReviews®: MEN1 (NBK1538)'
+  },
+  {
+    id:'other-cancer', section:'cancer',
+    genes:['STK11','PTEN','RB1','SDHA','BMPR1A','SMAD4','WT1','FH','BAP1','CDH1'],
+    disease:{ko:'기타 고위험 암 증후군',en:'Other High-Risk Cancer Syndromes'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'med',
+    summary:{
+      ko:'STK11(포이츠-예거), PTEN(카우덴), RB1(망막모세포종), CDH1(유전성 미만성 위암) 등. CDH1: 20~30대 위 전체 절제술 고려.',
+      en:'STK11 (Peutz-Jeghers), PTEN (Cowden), RB1 (Retinoblastoma), CDH1 (Hereditary Diffuse Gastric Cancer), etc. CDH1: consider total gastrectomy in 20s–30s.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'해당 장기별 정기 영상',en:'Organ-specific imaging'},freq:{ko:'가계 내 암 발생 연령보다 10년 일찍 시작',en:'Begin 10 years before earliest cancer in family'},note:''},
+    ],
+    treatment:{
+      ko:'CDH1: 예방적 위 전체 절제술 (20~30대 고려)\nSTK11, PTEN: mTOR 억제제 (시롤리무스, 에베롤리무스) — 다발성 종양 시 오프라벨 검토',
+      en:'CDH1: prophylactic total gastrectomy (consider in 20s–30s)\nSTK11, PTEN: mTOR inhibitors (sirolimus, everolimus) — off-label for multifocal tumors'
+    },
+    drugs:[{name:'Sirolimus',type:'mtor'},{name:'Everolimus',type:'mtor'}],
+    ref:'GeneReviews®: Peutz-Jeghers (NBK1258) | GeneReviews®: PTEN HTS (NBK1488)'
+  },
+
+  // ── Section 2: Cardiovascular ──────────────────────────────────
+  {
+    id:'hcm-dcm', section:'cardio',
+    genes:['ACTC1','MYH7','MYBPC3','MYL2','MYL3','PRKAG2','TNNI3','TNNT2','TPM1','BAG3','DES','FLNC','RBM20','TNNC1'],
+    disease:{ko:'유전성 심근병증 (HCM / DCM)',en:'Hereditary Cardiomyopathy (HCM / DCM)'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'high',
+    summary:{
+      ko:'심장 근육 수축·구조 단백질 유전자. 심근 비대(HCM) 또는 이완(DCM), 부정맥·심부전·급사 위험. 사춘기 급성장기 집중 감시 필요.',
+      en:'Sarcomeric and structural cardiac protein genes. Myocardial hypertrophy (HCM) or dilation (DCM); arrhythmia, heart failure, sudden death. Intensive monitoring during adolescent growth spurt.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'심장 초음파 (TTE)',en:'Echocardiography (TTE)'},freq:{ko:'매년 (소아) / 1~2년 주기 (성인)',en:'Annually (pediatric) / Every 1–2 years (adult)'},note:{ko:'좌심실 벽 두께, EF, 유출로 압력차',en:'LV wall thickness, EF, outflow tract gradient'}},
+      {test:{ko:'12-유도 심전도 (ECG)',en:'12-lead ECG'},freq:{ko:'연 1~2회',en:'1–2× per year'},note:{ko:'T파 역위, Q파 이상, QRS 폭',en:'T-wave inversion, Q waves, QRS duration'}},
+      {test:{ko:'심장 MRI (CMR)',en:'Cardiac MRI (CMR)'},freq:{ko:'증상 발생 시 또는 고위험 평가',en:'When symptomatic or high-risk assessment'},note:{ko:'LGE(흉터 침착) 정밀 측정',en:'LGE extent, precise wall thickness'}},
+      {test:{ko:'24시간 홀터',en:'24-hour Holter'},freq:{ko:'임상적 판단',en:'As clinically indicated'},note:{ko:'PVC 횟수, NSVT',en:'PVC count, NSVT'}},
+    ],
+    treatment:{
+      ko:'경쟁적 스포츠 및 격렬한 운동 제한\n베타차단제: 메토프롤롤, 비소프롤롤 (증상 조절)\n급사 고위험군: ICD 삽입 검토\nHCM 전용: 마바캄텐(Mavacamten/캄지오스) — 유출로 폐색 개선',
+      en:'Restrict competitive sports and strenuous exercise\nBeta-blockers: metoprolol, bisoprolol\nHigh SCD risk: consider ICD\nHCM-specific: Mavacamten (Camzyos) — outflow tract obstruction'
+    },
+    drugs:[{name:'Mavacamten',type:'targeted'}],
+    ref:'GeneReviews®: HCM (NBK1768) | GeneReviews®: Dilated Cardiomyopathy Overview | ClinGen: Cardiovascular'
+  },
+  {
+    id:'arvc', section:'cardio',
+    genes:['DSG2','DSP','PKP2','JUP','DSC2','TMEM43'],
+    disease:{ko:'부정맥 유발 심근병증 (ARVC/ACM)',en:'Arrhythmogenic Cardiomyopathy (ARVC/ACM)'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'high',
+    summary:{
+      ko:'데스모좀 유전자. 우심실 심근이 지방·섬유 조직으로 대체되어 부정맥·급사. 무증상 시기에도 운동이 질환을 급격히 진행시킴.',
+      en:'Desmosomal genes. Progressive fibro-fatty replacement of right ventricular myocardium causing arrhythmia and sudden death. Exercise accelerates disease even when asymptomatic.'
+    },
+    warn:{ko:'변이 확인 즉시 물리적 활동 제한이 최우선. 무증상이라도 경쟁적 스포츠 참여 금지.',
+         en:'Immediate physical activity restriction is the TOP priority upon variant identification. Competitive sports prohibited even in asymptomatic carriers.'},
+    screening:[
+      {test:{ko:'심장 MRI (CMR)',en:'Cardiac MRI (CMR)'},freq:{ko:'진단 즉시 Baseline → 1~2년',en:'Baseline at diagnosis → every 1–2 years'},note:{ko:'RV EF < 40% 또는 LGE 확대 시 즉시 평가',en:'RV EF < 40% or expanding LGE: immediate evaluation'}},
+      {test:{ko:'심장 초음파 (TTE)',en:'Echocardiography (TTE)'},freq:{ko:'6개월~1년 (MRI 보조)',en:'Every 6–12 months (supplementary)'},note:{ko:'RVOT 확장',en:'RVOT dilation'}},
+      {test:{ko:'12-유도 심전도',en:'12-lead ECG'},freq:{ko:'연 1~2회',en:'1–2× per year'},note:{ko:'T파 역위(V1-V3), Epsilon wave',en:'T-wave inversion (V1–V3), Epsilon wave'}},
+      {test:{ko:'24시간 홀터',en:'24-hour Holter'},freq:{ko:'연 1회',en:'Annually'},note:{ko:'PVC > 500회/일 또는 NSVT',en:'PVC > 500/day or NSVT'}},
+      {test:{ko:'운동부하검사 (TMT)',en:'Exercise stress test'},freq:{ko:'연 1회',en:'Annually'},note:{ko:'운동 유발 심실성 부정맥',en:'Exercise-induced ventricular arrhythmia'}},
+    ],
+    treatment:{
+      ko:'19~35세: 가장 위험한 시기 — 1~2년 주기 MRI 집중 감시\n베타차단제 + ICD (고위험군)\nVT ablation 고려',
+      en:'Ages 19–35: highest risk — MRI every 1–2 years\nBeta-blockers + ICD (high-risk)\nConsider VT ablation'
+    },
+    drugs:[],
+    ref:'GeneReviews®: ARVC (NBK1131) | ClinGen: Cardiovascular Domain'
+  },
+  {
+    id:'lqts-cpvt', section:'cardio',
+    genes:['KCNQ1','KCNH2','SCN5A','RYR2','CASQ2','TRDN','CALM1','CALM2','CALM3'],
+    isNew:true,
+    disease:{ko:'유전성 부정맥 (LQTS / CPVT / Brugada / 칼모듈린병증)',en:'Hereditary Arrhythmia Syndromes (LQTS / CPVT / Brugada / Calmodulinopathy)'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'high',
+    newGenes:['CALM1','CALM2','CALM3'],
+    summary:{
+      ko:'이온 채널 및 칼슘 조절 단백질 유전자. QT 연장, 운동·감정 자극 시 심실세동, 급사. CALM1/2/3(칼모듈린병증): 5세 미만 영아기 급사 위험 극도로 높음.',
+      en:'Ion channel and calcium regulatory protein genes. QT prolongation, exercise/emotion-triggered VF, sudden death. CALM1/2/3 (calmodulinopathy): extremely high infantile SCD risk.'
+    },
+    warn:{ko:'CALM1/2/3(칼모듈린병증)은 5세 미만에서 급사 위험이 매우 높은 초고위험 질환입니다. 진단 즉시 소아 심장내과 협진 및 ICD 삽입을 적극 검토하십시오.',
+         en:'CALM1/2/3 (Calmodulinopathy) carries extremely high SCD risk in children under 5. Immediately refer to pediatric cardiology and urgently evaluate for ICD implantation.'},
+    screening:[
+      {test:{ko:'12-유도 심전도',en:'12-lead ECG'},freq:{ko:'연 1~2회',en:'1–2× per year'},note:{ko:'QTc 측정, 스포츠 적합성 평가',en:'QTc measurement, pre-sports fitness assessment'}},
+      {test:{ko:'운동부하검사 (TMT)',en:'Exercise stress test (EST)'},freq:{ko:'연 1회 (CPVT, CALM 변이 시 필수)',en:'Annually (mandatory for CPVT and CALM variants)'},note:''},
+      {test:{ko:'24시간 홀터 (CALM 변이)',en:'24-hour Holter (CALM)'},freq:{ko:'연 1~2회',en:'1–2× per year'},note:{ko:'NSVT, 심실세동 감지',en:'Detection of NSVT and VF'}},
+    ],
+    treatment:{
+      ko:'LQTS: 베타차단제 (나돌롤, 프로프라놀롤) — QT 연장 유발 약물 목록 교육 필수 (crediblemeds.org)\nCPVT: 베타차단제 + 플레카이니드 — 고위험군 ICD\nCALM1/2/3: 베타차단제 + 플레카이니드 병용, ICD 조기 삽입 강력 권고 (QTc > 500ms, 이전 심정지)',
+      en:'LQTS: beta-blockers (nadolol, propranolol) — QT-prolonging drug list mandatory (crediblemeds.org)\nCPVT: beta-blockers + flecainide — ICD for high-risk\nCALM1/2/3: beta-blockers + flecainide, early ICD strongly recommended (QTc > 500 ms, prior arrest)'
+    },
+    drugs:[{name:'Flecainide',type:'antiarrhythmic'}],
+    ref:'GeneReviews®: Long QT Syndrome (NBK1129) | GeneReviews®: CPVT (NBK1289) | Crotti L et al. EP Europace 2019'
+  },
+  {
+    id:'htad', section:'cardio',
+    genes:['FBN1','TGFBR1','TGFBR2','SMAD3','ACTA2','MYH11','LOX'],
+    disease:{ko:'유전성 흉부 대동맥류 및 박리 (HTAD)',en:'Hereditary Thoracic Aortic Disease (HTAD)'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'high',
+    summary:{
+      ko:'결합 조직·혈관 평활근 유전자. 대동맥 근부 확장 후 파열(박리) → 돌연사. FBN1(마르팡): 키 크고 팔이 긴 체형, 수정체 탈구.',
+      en:'Connective tissue and vascular smooth muscle genes. Aortic root dilation → rupture (dissection) → sudden death. FBN1 (Marfan): tall stature, long arm span, ectopia lentis.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'심장 초음파 (TTE)',en:'Echocardiography (TTE)'},freq:{ko:'연 1회 (10~15세부터)',en:'Annually (from age 10–15)'},note:{ko:'대동맥 근부 직경 추적. > 45mm 시 수술 검토',en:'Aortic root diameter; surgical referral if > 45 mm'}},
+      {test:{ko:'전신 MRA 또는 CTA',en:'Full-body MRA or CTA'},freq:{ko:'Baseline 후 1~2년',en:'Baseline then every 1–2 years'},note:{ko:'흉부·복부 대동맥 전체 감시',en:'Full thoracic and abdominal aortic surveillance'}},
+      {test:{ko:'혈압 자가 측정',en:'Home BP monitoring'},freq:{ko:'매일',en:'Daily'},note:{ko:'수축기혈압 < 130 mmHg 목표',en:'Target systolic BP < 130 mmHg'}},
+    ],
+    treatment:{
+      ko:'베타차단제(아테놀롤) 또는 로사르탄: 대동맥 확장 속도 지연\n대동맥 근부 > 45~50mm: 예방적 수술 검토 (기준은 유전자별 상이)\n격렬한 운동, 접촉 스포츠 제한',
+      en:'Beta-blockers (atenolol) or losartan: slow aortic dilation rate\nAortic root > 45–50 mm: consider prophylactic surgery (threshold varies by gene)\nRestrict strenuous exercise and contact sports'
+    },
+    drugs:[],
+    ref:'GeneReviews®: Marfan Syndrome (NBK1335) | GeneReviews®: Loeys-Dietz Syndrome (NBK1133)'
+  },
+  {
+    id:'ttr-gla', section:'cardio',
+    genes:['TTR','GLA'],
+    disease:{ko:'기타 심혈관 질환 (아밀로이드증 / 파브리병)',en:'Other Cardiovascular (Amyloidosis / Fabry Disease)'},
+    age:{ko:'성인',en:'Adult'},
+    urgency:'med',
+    summary:{
+      ko:'TTR: 아밀로이드성 심근병증 — 타파미디스(Tafamidis)로 진행 억제. GLA(파브리병): 효소 대체 요법(ERT) 또는 샤페론 치료(미갈라스타트).',
+      en:'TTR: amyloid cardiomyopathy — tafamidis slows progression. GLA (Fabry disease): enzyme replacement therapy (ERT) or chaperone therapy (migalastat).'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'심장 MRI + Tc-PYP 스캔 (TTR)',en:'Cardiac MRI + Tc-PYP scan (TTR)'},freq:{ko:'증상 발생 시 또는 정기 평가',en:'When symptomatic or routine assessment'},note:''},
+      {test:{ko:'신장기능(GFR) + 심장 초음파 (GLA)',en:'GFR + Echocardiography (GLA)'},freq:{ko:'연 1회',en:'Annually'},note:''},
+    ],
+    treatment:{
+      ko:'TTR: 타파미디스(Tafamidis) — 아밀로이드 형성 억제\nGLA: ERT (아가시다제 알파/베타) 또는 미갈라스타트(Migalastat) 샤페론 치료',
+      en:'TTR: Tafamidis — inhibits amyloid formation\nGLA: ERT (agalsidase alpha/beta) or migalastat chaperone therapy'
+    },
+    drugs:[{name:'Tafamidis',type:'targeted'},{name:'Migalastat',type:'chaperone'}],
+    ref:'GeneReviews®: Transthyretin Amyloidosis (NBK1194) | GeneReviews®: Fabry Disease (NBK1292)'
+  },
+  {
+    id:'pln', section:'cardio',
+    genes:['PLN'],
+    isNew:true,
+    newGenes:['PLN'],
+    disease:{ko:'Phospholamban 심근병증 ★ v3.3 신규',en:'Phospholamban Cardiomyopathy ★ v3.3 New'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'high',
+    summary:{
+      ko:'SR Ca²⁺-ATPase(SERCA2a) 조절 단백질. 심장 섬유화(LGE) 진행 → DCM, ARVC/ACM, HCM. PLN R14del: 네덜란드 DCM 15%, ARVC 10%의 창시자 변이. EF 정상이어도 급사 위험.',
+      en:'Regulates SR Ca²⁺-ATPase (SERCA2a). Progressive myocardial fibrosis (LGE) → DCM, ARVC/ACM, HCM. PLN R14del: founder mutation in ~15% Dutch DCM, ~10% ARVC. SCD risk even with preserved EF.'
+    },
+    warn:{ko:'PLN 변이 보유자는 EF가 정상(> 35%)이어도 심각한 심실 부정맥 및 급사 위험이 있습니다. EF만으로 ICD 적응증을 판단하지 마십시오. ESC 2023 유전자 특이 위험 계산기를 활용하십시오.',
+         en:'PLN carriers are at risk for serious ventricular arrhythmia and SCD even with preserved EF (> 35%). Do not use EF alone to determine ICD eligibility. Use ESC 2023 gene-specific risk calculator.'},
+    screening:[
+      {test:{ko:'심장 MRI (CMR)',en:'Cardiac MRI (CMR)'},freq:{ko:'2~3년 주기 또는 증상 발생 시',en:'Every 2–3 years or when symptomatic'},note:{ko:'LGE 범위 확대 — 섬유화 진행 감시',en:'Progression of LGE extent (fibrosis monitoring)'}},
+      {test:{ko:'심장 초음파 (TTE)',en:'Echocardiography (TTE)'},freq:{ko:'연 1회',en:'Annually'},note:{ko:'EF < 45% 시 긴밀 추적',en:'Intensify follow-up if EF < 45%'}},
+      {test:{ko:'24시간 홀터',en:'24-hour Holter'},freq:{ko:'연 1회',en:'Annually'},note:{ko:'PVC > 500회/일 또는 NSVT',en:'PVC > 500/day or NSVT'}},
+      {test:{ko:'운동부하검사',en:'Exercise stress test'},freq:{ko:'연 1회',en:'Annually'},note:{ko:'운동 유발 심실성 부정맥',en:'Exercise-induced ventricular arrhythmia'}},
+    ],
+    treatment:{
+      ko:'베타차단제 + ACE 억제제/ARB (DCM 심부전 치료)\n에플레레논(Eplerenone): 항섬유화 효과 연구 중 (i-PHORECAST) — 임상적 판단 하 검토\nICD: NSVT, 광범위 LGE, 급사 가족력 시 강력 권고\n경쟁적 스포츠 및 격렬한 운동 제한',
+      en:'Beta-blockers + ACE inhibitors/ARBs (DCM heart failure treatment)\nEplerenone: anti-fibrotic effect under investigation (i-PHORECAST)\nICD: strongly recommended with NSVT, extensive LGE, or family history of SCD\nRestrict competitive sports and strenuous exercise'
+    },
+    drugs:[{name:'Eplerenone',type:'antifibrotic'}],
+    ref:'GeneReviews®: Dilated Cardiomyopathy Overview | ESC Guidelines 2023: Cardiomyopathies | van der Zwaag PA et al. Eur Heart J 2012'
+  },
+
+  // ── Section 3: Lipid / Vascular ───────────────────────────────
+  {
+    id:'fh', section:'lipid',
+    genes:['LDLR','APOB','PCSK9','LDLRAP1'],
+    disease:{ko:'가족성 고콜레스테롤혈증 (FH)',en:'Familial Hypercholesterolemia (FH)'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'med',
+    summary:{
+      ko:'LDL 콜레스테롤 제거 수용체·단백질 유전자. 출생부터 고LDL-C로 죽상경화증 조기 형성. 치료 없이 30~40대 심근경색 위험 현저히 증가.',
+      en:'Hepatic LDL-C clearance genes. Elevated LDL-C from birth leads to premature atherosclerosis. Substantially increased myocardial infarction risk in 30s–40s without treatment.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'공복 지질 패널',en:'Fasting lipid panel'},freq:{ko:'2~8세 첫 검사, 이후 연 1회',en:'First test age 2–8; annually thereafter'},note:{ko:'목표: LDL-C < 130 mg/dL (소아)',en:'Target: LDL-C < 130 mg/dL (pediatric)'}},
+      {test:{ko:'공복 지질 패널 (성인)',en:'Fasting lipid panel (adult)'},freq:{ko:'3~6개월 주기 (약물 조절 시)',en:'Every 3–6 months (during titration)'},note:{ko:'목표: LDL-C < 100 mg/dL (CVD 동반 시 < 55~70)',en:'Target: LDL-C < 100 mg/dL (< 55–70 with CVD)'}},
+      {test:{ko:'경동맥·심장 초음파',en:'Carotid/cardiac ultrasound'},freq:{ko:'성인기부터 1~2년',en:'Every 1–2 years in adults'},note:{ko:'IMT, 대동맥판막 협착',en:'IMT, aortic valve stenosis'}},
+    ],
+    treatment:{
+      ko:'스타틴: 8세부터 (로수바스타틴, 아토르바스타틴) — 1차 치료\n에제티미브: 스타틴과 병용 추가 LDL-C 감소\nPCSK9 억제제: 에볼로쿠맙(Repatha), 알리로쿠맙(Praluent) — 스타틴 불충분 시 (국내 급여 확인)',
+      en:'Statins: from age 8 (rosuvastatin, atorvastatin) — first-line\nEzetimibe: combined with statin for additional LDL-C reduction\nPCSK9 inhibitors: Evolocumab (Repatha), Alirocumab (Praluent) — when statins insufficient (verify coverage)'
+    },
+    drugs:[{name:'Evolocumab',type:'pcsk9'},{name:'Alirocumab',type:'pcsk9'}],
+    ref:'GeneReviews®: Familial Hypercholesterolemia (NBK174884) | NCCN: Cardiovascular Risk Reduction'
+  },
+  {
+    id:'veds', section:'lipid',
+    genes:['COL3A1'],
+    disease:{ko:'혈관형 엘러스-단로스 증후군 (vEDS)',en:'Vascular Ehlers-Danlos Syndrome (vEDS)'},
+    age:{ko:'성인',en:'Adult-focused'},
+    urgency:'high',
+    summary:{
+      ko:'III형 콜라겐 유전자. 혈관벽 취약 → 예고 없이 대동맥·장기 동맥 파열. 평균 사망 연령 40대. 임신 시 위험 급증.',
+      en:'Type III collagen gene. Fragile vessel walls → spontaneous aortic/visceral artery rupture without warning. Average death in 40s. Risk increases sharply during pregnancy.'
+    },
+    warn:{ko:'갑작스러운 복통·흉통·등 통증 발생 시 즉시 응급실 내원. 진단 목적 내시경, 혈관 조영술도 위험할 수 있어 신중한 검토 필요.',
+         en:'Sudden severe abdominal/chest/back pain requires IMMEDIATE emergency evaluation. Even diagnostic endoscopy and angiography carry procedural risks — approach with extreme caution.'},
+    screening:[
+      {test:{ko:'전신 혈관 MRA 또는 CTA',en:'Full-body vascular MRA or CTA'},freq:{ko:'진단 즉시 Baseline → 연 1회',en:'Baseline at diagnosis → annually'},note:{ko:'두부~골반 혈관 지도 전체',en:'Complete vascular mapping head to pelvis'}},
+      {test:{ko:'혈압 자가 측정',en:'Home BP monitoring'},freq:{ko:'매일',en:'Daily'},note:{ko:'수축기혈압 < 120 mmHg 권장',en:'Target systolic BP < 120 mmHg'}},
+    ],
+    treatment:{
+      ko:'셀리프롤롤(Celiprolol): 동맥 파열 위험 감소 효과 (국내 처방 가능 여부 확인)\n격렬한 충격 스포츠, 접촉 운동 금지 / 변비 예방\n임신 계획 시 반드시 사전 고위험 산모 클리닉 상담',
+      en:'Celiprolol (beta-blocker): evidence for reducing arterial rupture risk (verify domestic availability)\nAvoid high-impact sports and contact activities / Prevent constipation\nPre-conception consultation at high-risk obstetrics clinic mandatory'
+    },
+    drugs:[{name:'Celiprolol',type:'betablocker'}],
+    ref:'GeneReviews®: Vascular Ehlers-Danlos Syndrome (NBK1494)'
+  },
+
+  // ── Section 4: Pharmacogenomics ───────────────────────────────
+  {
+    id:'mh', section:'pharma',
+    genes:['RYR1','CACNA1S'],
+    disease:{ko:'악성 고열증 (Malignant Hyperthermia)',en:'Malignant Hyperthermia (MH)'},
+    age:{ko:'전 연령 동일 원칙',en:'All ages — same principles'},
+    urgency:'high',
+    summary:{
+      ko:'골격근 칼슘 채널(RYR1) 및 전압 감지 단백질(CACNA1S). 특정 마취제 노출 시 근육 내 칼슘 폭발적 방출 → 고열(>40°C), 근강직, 산증, 횡문근 융해 → 사망.',
+      en:'Skeletal muscle calcium channel (RYR1) and voltage-sensing protein (CACNA1S). Triggering anesthetic exposure causes explosive calcium release → hyperthermia (>40°C), rigidity, acidosis, rhabdomyolysis → death.'
+    },
+    warn:{ko:'과거에 동일 마취제를 사용하고 이상이 없었더라도, 변이 보유자는 무조건 MH 취약군으로 간주. 누적 노출 위험 — 과거 이력은 안전을 보장하지 않음.',
+         en:'Even if a carrier has previously tolerated a triggering agent without incident, they MUST always be considered MH-susceptible. Cumulative exposure risk — prior uneventful anesthesia does NOT guarantee safety.'},
+    screening:[
+      {test:{ko:'기저 CK 수치 측정',en:'Baseline serum CK'},freq:{ko:'진단 시 1회',en:'Once at diagnosis'},note:{ko:'보유자 약 50%에서 약간 높을 수 있음',en:'Mildly elevated in ~50% of carriers at baseline'}},
+    ],
+    treatment:{
+      ko:'절대 금기: 세보플루레인, 데스플루레인, 이소플루레인 등 모든 휘발성 흡입 마취제 / 숙시닐콜린\n안전한 대안: 프로포폴(TIVA), 로쿠로늄/베쿠로늄, 척추/경막외 마취\n응급: 단트롤렌(Dantrolene) 2.5 mg/kg IV bolus 즉시 투여\n차트에 \'MH 취약군\' 명시 및 마취과 통보 필수',
+      en:'Absolutely contraindicated: ALL volatile anesthetics (sevoflurane, desflurane, isoflurane, etc.) / succinylcholine\nSafe alternatives: propofol (TIVA), rocuronium/vecuronium, spinal/epidural anesthesia\nEmergency: dantrolene 2.5 mg/kg IV bolus immediately\nMust document "MH Susceptible" in chart and notify anesthesiology'
+    },
+    drugs:[{name:'Dantrolene',type:'emergency'},{name:'Succinylcholine',type:'contraindicated'},{name:'Sevoflurane',type:'contraindicated'}],
+    ref:'GeneReviews®: Malignant Hyperthermia Susceptibility (NBK1146) | MHAUS (www.mhaus.org) | CPIC Guidelines'
+  },
+
+  // ── Section 5: Metabolic & Rare ───────────────────────────────
+  {
+    id:'wilson', section:'meta',
+    genes:['ATP7B'],
+    disease:{ko:'윌슨병 (Wilson Disease)',en:'Wilson Disease'},
+    age:{ko:'소아(6세~)/성인',en:'Pediatric (age 6+)/Adult'},
+    urgency:'med',
+    summary:{
+      ko:'간에서 구리 배출 단백질 유전자. 구리 축적 → 간경변, 신경정신 증상, Kaiser-Fleischer ring. 조기 발견 시 약물로 완벽히 관리 가능.',
+      en:'Hepatic copper transport protein. Copper accumulation → cirrhosis, neuropsychiatric symptoms, Kaiser-Fleischer rings. Fully manageable with medication when detected early.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'24시간 소변 구리',en:'24-hour urine copper'},freq:{ko:'진단 즉시 + 정기',en:'At diagnosis + regularly'},note:{ko:'> 100 mcg/day → 이상',en:'> 100 mcg/day → abnormal'}},
+      {test:{ko:'혈청 세룰로플라스민',en:'Serum ceruloplasmin'},freq:{ko:'진단 즉시 + 정기',en:'At diagnosis + regularly'},note:{ko:'< 20 mg/dL → 의심',en:'< 20 mg/dL → raises suspicion'}},
+      {test:{ko:'간기능 검사 (AST, ALT, ALP)',en:'Liver function tests'},freq:{ko:'정기 모니터링',en:'Regular monitoring'},note:''},
+      {test:{ko:'세극등 검사',en:'Slit-lamp examination'},freq:{ko:'진단 즉시',en:'At diagnosis'},note:{ko:'Kaiser-Fleischer ring 확인',en:'Confirm Kaiser-Fleischer rings'}},
+    ],
+    treatment:{
+      ko:'D-페니실라민(Penicillamine): 구리 킬레이트 1차 치료\n트리엔틴(Trientine): 페니실라민 부작용 시 대안\n아연(Zinc): 구리 흡수 억제 — 유지 치료\n저구리 식단: 간·조개류·견과류·초콜릿 제한',
+      en:'D-penicillamine: copper chelation, first-line\nTrientine: alternative if penicillamine not tolerated\nZinc: inhibits copper absorption — maintenance therapy\nLow-copper diet: restrict liver, shellfish, nuts, chocolate'
+    },
+    drugs:[{name:'Penicillamine',type:'chelation'},{name:'Trientine',type:'chelation'}],
+    ref:'GeneReviews®: Wilson Disease (NBK1512)'
+  },
+  {
+    id:'hfe', section:'meta',
+    genes:['HFE'],
+    disease:{ko:'유전성 혈색소침착증 (Hereditary Hemochromatosis)',en:'Hereditary Hemochromatosis'},
+    age:{ko:'성인 (30~50대)',en:'Adult (30s–50s)'},
+    urgency:'std',
+    summary:{
+      ko:'철분 흡수 조절 유전자. C282Y 동형접합 시 과잉 철분 흡수 → 간·심장·관절·췌장 축적. 조기 치료 시 장기 손상 예방 가능. 여성은 폐경 전 발현 지연.',
+      en:'Iron absorption regulator. C282Y homozygosity: excessive iron absorption → liver, heart, joint, pancreas accumulation. Early treatment prevents organ damage. Women: onset often delayed until menopause.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'혈청 페리틴',en:'Serum ferritin'},freq:{ko:'정기',en:'Regularly'},note:{ko:'남 > 300 / 여 > 200 ng/mL → 이상',en:'Male > 300 / Female > 200 ng/mL → abnormal'}},
+      {test:{ko:'트랜스페린 포화도',en:'Transferrin saturation'},freq:{ko:'정기',en:'Regularly'},note:{ko:'> 45% → 이상',en:'> 45% → abnormal'}},
+      {test:{ko:'간기능 + 간 섬유화 평가',en:'LFTs + liver fibrosis assessment'},freq:{ko:'페리틴 > 1,000 시',en:'When ferritin > 1,000 ng/mL'},note:{ko:'간 생검 또는 MRI 검토',en:'Consider liver biopsy or MRI'}},
+    ],
+    treatment:{
+      ko:'주기적 방혈(Phlebotomy): 400~500 mL, 페리틴 < 50 ng/mL 달성까지 주 1회\n철분 보충제 금지, 붉은 고기 줄이기\n음주 제한 (간 독성 상승)',
+      en:'Therapeutic phlebotomy: 400–500 mL weekly until ferritin < 50 ng/mL → maintenance\nAvoid iron supplements, reduce red meat\nLimit alcohol (increased hepatotoxicity)'
+    },
+    drugs:[],
+    ref:'GeneReviews®: HFE-Associated Hereditary Hemochromatosis (NBK1440)'
+  },
+  {
+    id:'faod', section:'meta',
+    genes:['ACADVL','ACADM'],
+    disease:{ko:'지방산 대사 이상 (VLCAD / MCAD 결핍증)',en:'Fatty Acid Oxidation Disorders (VLCAD / MCAD Deficiency)'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'high',
+    summary:{
+      ko:'장쇄(VLCAD)·중쇄(MCAD) 지방산 산화 효소 유전자. 금식·감염 시 에너지 고갈 → 저혈당·고암모니아혈증·심부전(VLCAD). 12시간 이상 금식 절대 금기.',
+      en:'Long-chain (VLCAD) and medium-chain (MCAD) fatty acid oxidation enzymes. Fasting/infection → energy depletion → hypoglycemia, hyperammonemia, cardiac failure (VLCAD). Fasting > 12 hours absolutely contraindicated.'
+    },
+    warn:{ko:'12시간 이상 금식은 절대 금기. 감염·발열·구토로 먹지 못하면 즉시 응급 처치. 수술 전 금식도 대사 위기를 유발할 수 있어 마취과에 반드시 사전 고지.',
+         en:'Fasting > 12 hours is absolutely contraindicated. Unable to eat due to illness/fever/vomiting → immediate emergency treatment. Pre-operative fasting can also trigger metabolic crisis — anesthesiology must be notified.'},
+    screening:[
+      {test:{ko:'아실카르니틴 프로파일',en:'Acylcarnitine profile'},freq:{ko:'진단 + 정기',en:'At diagnosis + regularly'},note:{ko:'C14:1 (VLCAD), C8 (MCAD) 상승 시 위기 신호',en:'C14:1 (VLCAD), C8 (MCAD) elevation: crisis signal'}},
+      {test:{ko:'혈당',en:'Blood glucose'},freq:{ko:'응급 내원 시 즉시',en:'Immediately at ED visit'},note:{ko:'< 70 mg/dL — 케톤 미검출 저혈당',en:'< 70 mg/dL — hypoketotic hypoglycemia is characteristic'}},
+      {test:{ko:'심장 초음파 (VLCAD)',en:'Echocardiography (VLCAD)'},freq:{ko:'정기',en:'Regularly'},note:{ko:'심근병증 발생 여부 감시',en:'Monitor for cardiomyopathy'}},
+    ],
+    treatment:{
+      ko:'평상시: 장쇄 지방 제한 식단 + MCT 보충 (VLCAD)\n응급: 10% 포도당(D10) 수액 즉시 정맥 주사 — 집에서 지켜보지 말 것\n응급실 지침서 발급 필수',
+      en:'Routine: long-chain fat-restricted diet + MCT supplementation (VLCAD)\nEmergency: immediate IV D10W — do NOT observe at home\nIssue Emergency Department Protocol card'
+    },
+    drugs:[],
+    ref:'GeneReviews®: MCAD Deficiency (NBK1424) | GeneReviews®: VLCAD Deficiency (NBK84551)'
+  },
+  {
+    id:'otc', section:'meta',
+    genes:['OTC'],
+    disease:{ko:'요소회로 이상 (OTC 결핍증)',en:'Urea Cycle Disorder (OTC Deficiency)'},
+    age:{ko:'소아/성인 (여성 보인자 포함)',en:'Pediatric/Adult (incl. female carriers)'},
+    urgency:'high',
+    summary:{
+      ko:'X 연관 열성. 남아에서 중증, 여아는 경증~무증상 가능. 암모니아 축적 → 뇌부종·혼수·사망. 여성 보인자도 성인기에 고단백 식사·감염·수술·출산 후 발현 가능.',
+      en:'X-linked recessive. Severe in males; females may be asymptomatic to mildly affected. Ammonia accumulation → cerebral edema, coma, death. Female carriers may first present in adulthood after high-protein diet, infection, surgery, or delivery.'
+    },
+    warn:{ko:'혈중 암모니아 > 100 mcmol/L 위험 / > 200 mcmol/L 응급 투석 검토. WES/WGS로 성인 여성에서 새로 발견된 경우에도 반드시 추적 관리 필요.',
+         en:'Plasma NH₃ > 100 mcmol/L: danger / > 200 mcmol/L: consider emergency dialysis. Even newly identified adult female carriers require ongoing management.'},
+    screening:[
+      {test:{ko:'혈중 암모니아 (NH₃)',en:'Plasma ammonia (NH₃)'},freq:{ko:'증상 발생 시 즉시',en:'Immediately when symptomatic'},note:{ko:'> 100 위험 / > 200 응급',en:'> 100 danger / > 200 emergency'}},
+      {test:{ko:'소변 오로트산',en:'Urine orotic acid'},freq:{ko:'진단 확인 시',en:'For diagnostic confirmation'},note:{ko:'상승 시 OTC 결핍 확인',en:'Elevation confirms OTC deficiency'}},
+      {test:{ko:'혈중 아미노산 프로파일',en:'Plasma amino acid profile'},freq:{ko:'정기',en:'Regularly'},note:{ko:'글루타민 상승, 시트룰린 저하',en:'Elevated glutamine, reduced citrulline'}},
+    ],
+    treatment:{
+      ko:'저단백 식단 (소아 영양사와 협력)\n질소 제거제: 나트륨 벤조에이트, 나트륨 페닐부티레이트, 글리세롤 페닐부티레이트\n급성 고암모니아혈증: IV 포도당 + 투석 고려 — 즉시 대사 전문의 협진',
+      en:'Protein-restricted diet (with pediatric dietitian)\nNitrogen scavengers: sodium benzoate, sodium phenylbutyrate, glycerol phenylbutyrate\nAcute hyperammonemia: IV dextrose + consider dialysis — immediate metabolic specialist consultation'
+    },
+    drugs:[{name:'Sodium phenylbutyrate',type:'nitrogen_scavenger'}],
+    ref:'GeneReviews®: OTC Deficiency (NBK154378) | ACMG ACT Sheet: OTC'
+  },
+  {
+    id:'pompe', section:'meta',
+    genes:['GAA','RPE65'],
+    disease:{ko:'폼페병 (Pompe) 및 유전성 망막 변성 (RPE65)',en:'Pompe Disease (GAA) & Inherited Retinal Dystrophy (RPE65)'},
+    age:{ko:'소아/성인',en:'Pediatric/Adult'},
+    urgency:'med',
+    summary:{
+      ko:'GAA: 영아형(심근병증·호흡부전) vs 성인형(서서히 진행하는 근력 저하·호흡 기능 저하). ERT 조기 시작이 생존율과 직결. RPE65: Luxturna 유전자 치료.',
+      en:'GAA: infantile-onset (cardiomyopathy, respiratory failure) vs late-onset (slowly progressive muscle weakness, respiratory decline). Early ERT initiation is directly linked to survival. RPE65: Luxturna gene therapy.'
+    },
+    warn:null,
+    screening:[
+      {test:{ko:'FVC (강제폐활량) — GAA 성인형',en:'FVC (forced vital capacity) — GAA adult'},freq:{ko:'연 1~2회',en:'1–2× per year'},note:{ko:'호흡 기능 저하 조기 감지',en:'Early detection of respiratory decline'}},
+      {test:{ko:'심장 초음파 + CK — GAA 영아형',en:'Echocardiography + CK — GAA infantile'},freq:{ko:'생후 즉시',en:'Immediately after birth'},note:{ko:'비대성 심근병증 확인',en:'Confirm hypertrophic cardiomyopathy'}},
+      {test:{ko:'망막 전위도(ERG) + 시야 — RPE65',en:'ERG + visual fields — RPE65'},freq:{ko:'정기',en:'Regularly'},note:''},
+    ],
+    treatment:{
+      ko:'GAA 영아형: ERT 즉시 시작 — 즉시 대사 전문의 협진 (생존율 직결)\nGAA 성인형: 아발글루코시다제 알파(Nexviazyme) — 증상 전 시작 시 기능 보존 극대화\nRPE65: Luxturna(보레티진 네파르보벡) — 특정 조건 충족 시 망막하 주입',
+      en:'GAA infantile: immediate ERT — urgent metabolic specialist referral (survival-critical)\nGAA adult: avalglucosidase alfa (Nexviazyme) — start before symptoms to maximize functional preservation\nRPE65: voretigene neparvovec (Luxturna) — subretinal injection when eligibility criteria met'
+    },
+    drugs:[{name:'Nexviazyme',type:'ert'},{name:'Luxturna',type:'gene_therapy'}],
+    ref:'GeneReviews®: Pompe Disease (NBK1261) | GeneReviews®: RPE65-Related Retinal Dystrophy (NBK1298)'
+  },
+  {
+    id:'xald', section:'meta',
+    genes:['ABCD1'],
+    isNew:true,
+    newGenes:['ABCD1'],
+    disease:{ko:'X 연관 부신백질이영양증 (X-ALD) ★ v3.3 신규',en:'X-Linked Adrenoleukodystrophy (X-ALD) ★ v3.3 New'},
+    age:{ko:'소아(남아 0~12세 핵심)/성인',en:'Pediatric (males 0–12 critical)/Adult'},
+    urgency:'high',
+    summary:{
+      ko:'페록시좀 VLCFA 운반 단백질 ALDP. 뇌형 ALD(CALD): 남아 5~12세 급격한 뇌 백질 탈수초 → 수년 내 식물인간/사망. 부신 기능부전 > 80%. HSCT: Loes Score 1~2에서만 효과. 여성 이형접합자는 40대 이후 AMN 유사 증상.',
+      en:'Peroxisomal VLCFA transporter ALDP. Cerebral ALD (CALD): rapid cerebral demyelination in males ages 5–12 → vegetative state/death. Adrenal insufficiency in > 80%. HSCT effective only at Loes Score 1–2. Female heterozygotes: AMN-like symptoms from 40s.'
+    },
+    warn:{ko:'남아 ABCD1 변이 보유자에서 원인 불명의 피로·구토·저혈압·저혈당 발생 시 부신 위기 의심 — 즉시 스테로이드 보충 고려. 뇌 MRI Loes Score ≥ 1 확인 즉시 HSCT 평가 시작.',
+         en:'In male ABCD1 carriers with unexplained fatigue/vomiting/hypotension/hypoglycemia: suspect adrenal crisis — immediately consider steroid replacement. Brain MRI Loes Score ≥ 1: immediately initiate HSCT evaluation.'},
+    screening:[
+      {test:{ko:'뇌 MRI (Loes Score)',en:'Brain MRI (Loes Score)'},freq:{ko:'진단 즉시 → 매 6~12개월',en:'At diagnosis → every 6–12 months'},note:{ko:'Score ≥ 1 → 즉시 HSCT 평가',en:'Score ≥ 1: immediately initiate HSCT evaluation'}},
+      {test:{ko:'ACTH 자극 검사',en:'ACTH stimulation test'},freq:{ko:'진단 즉시 → 연 1회',en:'At diagnosis → annually'},note:{ko:'부신 기능부전 조기 발견',en:'Early detection of adrenal insufficiency'}},
+      {test:{ko:'혈장 VLCFA (C26:0)',en:'Plasma VLCFA (C26:0)'},freq:{ko:'진단 즉시 → 연 1회',en:'At diagnosis → annually'},note:{ko:'진단 바이오마커',en:'Diagnostic biomarker'}},
+      {test:{ko:'신경심리 검사',en:'Neuropsychological testing'},freq:{ko:'연 1회',en:'Annually'},note:{ko:'인지·행동·학습 변화 조기 포착',en:'Early detection of cognitive/behavioral/learning changes'}},
+    ],
+    treatment:{
+      ko:'부신 기능부전: 하이드로코르티손 + 플루드로코르티손 (평생 유지)\n뇌형 ALD: HSCT (Loes Score 1~2에서만 유효 — 지체 없이 시행)\n유전자 치료: Skysona(elivaldogene autotemcel) — FDA 승인, 공여자 없는 경우 HSCT 대안\n로렌조 오일: 혈장 VLCFA 감소 (근거 제한적)',
+      en:'Adrenal insufficiency: hydrocortisone + fludrocortisone (lifelong)\nCerebral ALD: HSCT (effective ONLY at Loes Score 1–2 — do not delay)\nGene therapy: Skysona (elivaldogene autotemcel) — FDA-approved alternative to HSCT\nLorenzo\'s Oil: reduces plasma VLCFA (limited evidence)'
+    },
+    drugs:[{name:'Skysona',type:'gene_therapy'}],
+    ref:'GeneReviews®: X-Linked Adrenoleukodystrophy (NBK1315) | Engelen M et al. Orphanet J Rare Dis 2012'
+  },
+  {
+    id:'ctx', section:'meta',
+    genes:['CYP27A1'],
+    isNew:true,
+    newGenes:['CYP27A1'],
+    disease:{ko:'뇌건황색종증 (CTX) ★ v3.3 신규',en:'Cerebrotendinous Xanthomatosis (CTX) ★ v3.3 New'},
+    age:{ko:'소아~성인 (상염색체 열성)',en:'Pediatric–Adult (autosomal recessive)'},
+    urgency:'med',
+    summary:{
+      ko:'스테롤 27-수산화효소 결핍 → 콜레스탄올 축적(뇌·건·수정체·혈관). 평균 진단 지연 16년. 소아기 백내장(75%), 만성 설사, 건 황색종, 성인기 신경 기능 저하. CDCA로 치료 가능.',
+      en:'Sterol 27-hydroxylase deficiency → cholestanol accumulation (brain, tendons, lens, vasculature). Average diagnostic delay 16 years. Childhood cataracts (75%), chronic diarrhea, tendon xanthomas, adult-onset neurological decline. Treatable with CDCA.'
+    },
+    warn:{ko:'CTX는 치료 가능한 희귀 신경 대사 질환입니다. 유전자 검사 확인 즉시 혈장 콜레스탄올을 측정하고, 증상 여부와 무관하게 CDCA 치료를 시작하여 신경 기능을 보존하십시오.',
+         en:'CTX is a treatable rare neurometabolic disease. Upon genetic confirmation, immediately measure plasma cholestanol and initiate CDCA therapy regardless of symptoms to preserve neurological function.'},
+    screening:[
+      {test:{ko:'혈장 콜레스탄올',en:'Plasma cholestanol'},freq:{ko:'진단 즉시 → 치료 후 3~6개월',en:'At diagnosis → 3–6 months after treatment'},note:{ko:'정상 < 1.3 mg/dL. 치료 후 정상화 확인',en:'Normal < 1.3 mg/dL. Verify normalization after treatment'}},
+      {test:{ko:'안과 검진 (세극등)',en:'Ophthalmology (slit-lamp)'},freq:{ko:'소아기부터 연 1회',en:'Annually from childhood'},note:{ko:'백내장 조기 발견',en:'Early detection of cataracts'}},
+      {test:{ko:'뇌 MRI',en:'Brain MRI'},freq:{ko:'진단 즉시 → 2~3년 또는 증상 발생 시',en:'At diagnosis → every 2–3 years or when symptomatic'},note:{ko:'소뇌 치상핵 양측 병변, 백질 이상',en:'Bilateral dentate nucleus lesions, white matter abnormalities'}},
+      {test:{ko:'신경학적 평가',en:'Neurological evaluation'},freq:{ko:'연 1회',en:'Annually'},note:{ko:'소뇌 실조, 인지 기능, 말초 신경',en:'Cerebellar ataxia, cognition, peripheral neuropathy'}},
+      {test:{ko:'골밀도 (DEXA)',en:'Bone density (DEXA)'},freq:{ko:'성인기 연 1회',en:'Annually in adults'},note:{ko:'골다공증 조기 발견',en:'Osteoporosis screening'}},
+    ],
+    treatment:{
+      ko:'케노데옥시콜산 (CDCA): 750 mg/일 — 1차 표준 치료 (조기 시작이 예후 결정)\n콜산(Cholic acid): FDA 승인 — CDCA 대체 또는 병용\n스타틴: 콜레스탄올 추가 감소 목적으로 CDCA와 병용 가능\n백내장: 수술적 제거',
+      en:'Chenodeoxycholic acid (CDCA): 750 mg/day — first-line standard therapy (timing of initiation determines prognosis)\nCholic acid (CA): FDA-approved — may substitute or supplement CDCA\nStatins: may be combined with CDCA for additional cholestanol reduction\nCataracts: surgical removal'
+    },
+    drugs:[{name:'CDCA (Chenodeoxycholic acid)',type:'bile_acid'}],
+    ref:'GeneReviews®: Cerebrotendinous Xanthomatosis (NBK1409) | Nie S et al. Orphanet J Rare Dis 2014'
+  },
+];
+
+// ═══ SECTIONS ═══════════════════════════════════════════════
+const SECTIONS = [
+  { id:'cancer',  emoji:'🔴', label:{ko:'유전성 암 증후군',en:'Hereditary Cancer Syndromes'},  count:'31' },
+  { id:'cardio',  emoji:'🔵', label:{ko:'심혈관계 질환',en:'Cardiovascular Diseases'},          count:'42' },
+  { id:'lipid',   emoji:'🟢', label:{ko:'지질/혈관 질환',en:'Lipid & Vascular Disorders'},      count:'5'  },
+  { id:'pharma',  emoji:'🟠', label:{ko:'약물유전학/수술',en:'Pharmacogenomics & Surgery'},      count:'2'  },
+  { id:'meta',    emoji:'🟣', label:{ko:'대사/희귀 질환',en:'Metabolic & Rare Diseases'},        count:'9'  },
+];
+
+// ═══ STATE ═══════════════════════════════════════════════════
+let lang = 'ko';
+let expandedId = null;
+let acFocusIdx = -1;
+const HH = 56; // header height px — must match CSS --hh
+
+function t(obj) {
+  if (typeof obj === 'string') return obj;
+  return obj[lang] || obj.ko || '';
+}
+
+// ═══ RENDER ══════════════════════════════════════════════════
+function renderAll() {
+  const container = document.getElementById('geneContent');
+  container.innerHTML = '';
+
+  // Single unified table — all sections share one <colgroup> so columns always align
+  const masterTable = document.createElement('table');
+  masterTable.className = 'gene-table';
+  masterTable.innerHTML = `
+    <colgroup>
+      <col class="col-genes">
+      <col class="col-disease">
+      <col class="col-age">
+      <col class="col-priority">
+      <col class="col-action">
+    </colgroup>
+    <thead class="gene-table-head">
+      <tr>
+        <th data-ko>유전자</th><th data-en>Gene(s)</th>
+        <th data-ko>질환명</th><th data-en>Disease</th>
+        <th data-ko>대상</th><th data-en>Age Group</th>
+        <th data-ko>우선순위</th><th data-en>Priority</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="masterTbody"></tbody>
+  `;
+  container.appendChild(masterTable);
+  const tbody = masterTable.querySelector('#masterTbody');
+
+  SECTIONS.forEach(sec => {
+    const secGenes = GENES.filter(g => g.section === sec.id);
+
+    // Section header row
+    const secTr = document.createElement('tr');
+    secTr.className = 'sec-header-row';
+    secTr.id = `sec-${sec.id}`;
+    secTr.dataset.section = sec.id;
+    secTr.innerHTML = `
+      <td colspan="5">
+        <div class="sec-header-inner">
+          <span class="section-emoji">${sec.emoji}</span>
+          <span class="section-title">
+            <span data-ko>${sec.label.ko}</span>
+            <span data-en>${sec.label.en}</span>
+          </span>
+          <span class="section-count">${sec.count} genes</span>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(secTr);
+
+    secGenes.forEach(g => {
+      const mainTr = createMainRow(g);
+      mainTr.dataset.section = sec.id;
+      tbody.appendChild(mainTr);
+      const detTr = createDetailRow(g);
+      detTr.dataset.section = sec.id;
+      tbody.appendChild(detTr);
+    });
+  });
+
+  applyLang();
+}
+
+function createMainRow(g) {
+  const newGenes = g.newGenes || [];
+  const geneTags = g.genes.map(gene =>
+    `<span class="gene-tag${newGenes.includes(gene)?' new-gene':''}">${gene}</span>`
+  ).join('');
+
+  const uClass = {high:'u-high', med:'u-med', std:'u-std'}[g.urgency] || 'u-std';
+  const uLabel = {
+    high: {ko:'⚡ 높은 우선순위', en:'⚡ High Priority'},
+    med:  {ko:'📋 정기 관리',    en:'📋 Routine'},
+    std:  {ko:'📌 일반',         en:'📌 Standard'},
+  }[g.urgency] || {ko:'', en:''};
+
+  const tr = document.createElement('tr');
+  tr.dataset.geneId = g.id;
+  tr.dataset.searchable = [
+    ...g.genes,
+    g.disease.ko, g.disease.en,
+    g.summary.ko, g.summary.en,
+    (g.drugs||[]).map(d=>d.name).join(' '),
+  ].join(' ').toLowerCase();
+
+  tr.innerHTML = `
+    <td><div class="td-genes">${geneTags}</div></td>
+    <td class="td-disease" data-dis></td>
+    <td class="td-age" data-age></td>
+    <td class="td-urgency">
+      <span class="urgency-pill ${uClass}" data-ko>${t({...uLabel,ko:uLabel.ko})}</span>
+      <span class="urgency-pill ${uClass}" data-en>${uLabel.en}</span>
+    </td>
+    <td class="td-expand">
+      <button class="expand-btn" id="btn-${g.id}" onclick="toggleRow('${g.id}')">
+        <span data-ko>상세보기</span><span data-en>Details</span>
+      </button>
+    </td>
+  `;
+  tr.querySelector('[data-dis]').textContent = t(g.disease);
+  tr.querySelector('[data-age]').textContent = t(g.age);
+  return tr;
+}
+
+function createDetailRow(g) {
+  const newGenes = g.newGenes || [];
+
+  const screenRows = (g.screening||[]).map(s => `
+    <tr>
+      <td>${t(s.test)}</td>
+      <td>${t(s.freq)}</td>
+      <td style="color:var(--text3); font-size:.76rem;">${t(s.note)||'—'}</td>
+    </tr>
+  `).join('');
+
+  const drugChips = (g.drugs||[]).map(d =>
+    `<span class="drug-chip${d.type==='contraindicated'?' contra':''}">${d.name}</span>`
+  ).join('');
+
+  const warnHtml = g.warn ? `
+    <div class="warn-box">
+      <strong data-ko>⚠ ${g.warn.ko}</strong>
+      <strong data-en>⚠ ${g.warn.en}</strong>
+    </div>
+  ` : '';
+
+  const tr = document.createElement('tr');
+  tr.className = 'detail-row hidden-row';
+  tr.dataset.detailFor = g.id;
+  // Full colspan = 5
+  tr.innerHTML = `<td colspan="5">
+    <div class="detail-inner">
+      ${warnHtml}
+      <div class="detail-cols">
+        <div>
+          <div class="detail-section">
+            <div class="detail-lbl" data-ko>유전자 역할 및 예후</div>
+            <div class="detail-lbl" data-en>Gene Function & Prognosis</div>
+            <div class="detail-txt" data-ko>${g.summary.ko}</div>
+            <div class="detail-txt" data-en>${g.summary.en}</div>
+          </div>
+          <div class="detail-section">
+            <div class="detail-lbl" data-ko>치료</div>
+            <div class="detail-lbl" data-en>Treatment</div>
+            <div class="detail-txt" data-ko style="white-space:pre-line;">${g.treatment.ko}</div>
+            <div class="detail-txt" data-en style="white-space:pre-line;">${g.treatment.en}</div>
+            ${drugChips ? `<div style="margin-top:8px;">${drugChips}</div>` : ''}
+          </div>
+        </div>
+        <div>
+          <div class="detail-section">
+            <div class="detail-lbl" data-ko>선별검사</div>
+            <div class="detail-lbl" data-en>Surveillance</div>
+            <table class="surv-table">
+              <thead><tr>
+                <th data-ko>검사</th><th data-en>Test</th>
+                <th data-ko>주기</th><th data-en>Frequency</th>
+                <th data-ko>기준/비고</th><th data-en>Notes</th>
+              </tr></thead>
+              <tbody>${screenRows}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="ref-line">📚 ${g.ref}</div>
+    </div>
+  </td>`;
+  return tr;
+}
+
+// ═══ TOGGLE ROW ══════════════════════════════════════════════
+function toggleRow(id) {
+  const detailRow = document.querySelector(`[data-detail-for="${id}"]`);
+  const mainRow   = document.querySelector(`[data-gene-id="${id}"]`);
+  const btn       = document.getElementById(`btn-${id}`);
+  if (!detailRow) return;
+
+  const isOpen = !detailRow.classList.contains('hidden-row');
+
+  // Close previous
+  if (expandedId && expandedId !== id) {
+    const prev = document.querySelector(`[data-detail-for="${expandedId}"]`);
+    const prevMain = document.querySelector(`[data-gene-id="${expandedId}"]`);
+    const prevBtn  = document.getElementById(`btn-${expandedId}`);
+    if (prev) prev.classList.add('hidden-row');
+    if (prevMain) prevMain.classList.remove('expanded-row');
+    if (prevBtn) prevBtn.classList.remove('open');
+  }
+
+  if (isOpen) {
+    detailRow.classList.add('hidden-row');
+    mainRow.classList.remove('expanded-row');
+    btn.classList.remove('open');
+    expandedId = null;
+  } else {
+    detailRow.classList.remove('hidden-row');
+    mainRow.classList.add('expanded-row');
+    btn.classList.add('open');
+    expandedId = id;
+    applyLang();
+    // Scroll so the row is visible below sticky header
+    setTimeout(() => {
+      const rect = mainRow.getBoundingClientRect();
+      const offset = HH + 8;
+      if (rect.top < offset) {
+        window.scrollBy({ top: rect.top - offset, behavior: 'smooth' });
+      }
+    }, 80);
+  }
+}
+
+// ═══ LANGUAGE ════════════════════════════════════════════════
+function setLang(l) {
+  lang = l;
+  document.body.classList.toggle('lang-en', l === 'en');
+  document.getElementById('btnKo').classList.toggle('active', l === 'ko');
+  document.getElementById('btnEn').classList.toggle('active', l === 'en');
+  const inp = document.getElementById('searchInput');
+  inp.placeholder = l === 'ko'
+    ? '유전자명 또는 질환명으로 검색… (예: BRCA1, 린치, PLN)'
+    : 'Search by gene or disease… (e.g. BRCA1, Lynch, PLN)';
+  // Update disease/age cells
+  document.querySelectorAll('[data-gene-id]').forEach(tr => {
+    const id = tr.dataset.geneId;
+    const g = GENES.find(x => x.id === id);
+    if (!g) return;
+    const dis = tr.querySelector('[data-dis]');
+    const age = tr.querySelector('[data-age]');
+    if (dis) dis.textContent = t(g.disease);
+    if (age) age.textContent = t(g.age);
+    tr.dataset.searchable = [
+      ...g.genes, g.disease.ko, g.disease.en,
+      g.summary.ko, g.summary.en,
+      (g.drugs||[]).map(d=>d.name).join(' '),
+    ].join(' ').toLowerCase();
+  });
+  applyLang();
+}
+
+function applyLang() {
+  const isEn = lang === 'en';
+  document.querySelectorAll('[data-ko]').forEach(el => { el.style.display = isEn ? 'none' : ''; });
+  document.querySelectorAll('[data-en]').forEach(el => { el.style.display = isEn ? '' : 'none'; });
+}
+
+// ═══ SEARCH ══════════════════════════════════════════════════
+const searchInput  = document.getElementById('searchInput');
+const searchClear  = document.getElementById('searchClear');
+const autocomplete = document.getElementById('autocomplete');
+const resultsBanner= document.getElementById('resultsBanner');
+const resultsText  = document.getElementById('resultsText');
+const noResults    = document.getElementById('noResults');
+
+function runSearch(q) {
+  const raw = q.trim();
+  searchClear.classList.toggle('visible', raw.length > 0);
+  const disc = document.querySelector('.search-disclaimer');
+  if (disc) disc.style.opacity = raw ? '0' : '1';
+
+  if (!raw) {
+    document.querySelectorAll('[data-gene-id]').forEach(r => r.classList.remove('hidden-row'));
+    document.querySelectorAll('.sec-header-row').forEach(r => r.classList.remove('hidden-row'));
+    resultsBanner.classList.remove('visible');
+    noResults.classList.remove('visible');
+    return;
+  }
+
+  const ql = raw.toLowerCase();
+  let total = 0;
+
+  document.querySelectorAll('[data-gene-id]').forEach(tr => {
+    const match = tr.dataset.searchable.includes(ql);
+    tr.classList.toggle('hidden-row', !match);
+    if (match) total++;
+  });
+
+  // Also hide detail rows of hidden main rows
+  document.querySelectorAll('[data-detail-for]').forEach(tr => {
+    const id = tr.dataset.detailFor;
+    const main = document.querySelector(`[data-gene-id="${id}"]`);
+    if (main && main.classList.contains('hidden-row')) tr.classList.add('hidden-row');
+  });
+
+  // Hide section header rows that have no visible gene rows
+  SECTIONS.forEach(sec => {
+    const secHdr = document.getElementById('sec-' + sec.id);
+    const visible = document.querySelectorAll('[data-gene-id][data-section="' + sec.id + '"]:not(.hidden-row)');
+    if (secHdr) secHdr.classList.toggle('hidden-row', visible.length === 0);
+  });
+
+  if (total === 0) {
+    noResults.classList.add('visible');
+    resultsBanner.classList.remove('visible');
+  } else {
+    noResults.classList.remove('visible');
+    resultsBanner.classList.add('visible');
+    resultsText.innerHTML = lang === 'ko'
+      ? `<strong>"${raw}"</strong> 검색 결과: <strong>${total}</strong>개`
+      : `<strong>${total}</strong> result(s) for <strong>"${raw}"</strong>`;
+  }
+}
+
+function clearSearch() {
+  searchInput.value = '';
+  runSearch('');
+  searchInput.focus();
+}
+
+// Autocomplete
+function buildAcList(q) {
+  if (!q) return [];
+  const ql = q.toLowerCase();
+  return GENES.filter(g => {
+    return g.genes.some(gene => gene.toLowerCase().startsWith(ql))
+      || g.disease.ko.toLowerCase().includes(ql)
+      || g.disease.en.toLowerCase().includes(ql);
+  }).slice(0, 8).map(g => ({
+    matchGene: g.genes.find(gene => gene.toLowerCase().startsWith(ql)) || g.genes[0],
+    disease: g.disease, section: g.section, id: g.id, isNew: g.isNew,
+  }));
+}
+
+function renderAc(items) {
+  if (!items.length) { autocomplete.classList.remove('open'); return; }
+  autocomplete.innerHTML = items.map((item, i) => `
+    <div class="ac-item" data-idx="${i}" onclick="selectAc('${item.id}')">
+      <span class="ac-gene">${item.matchGene}</span>
+      <span class="ac-disease">${lang==='ko'?item.disease.ko:item.disease.en}</span>
+      <span class="ac-cat">${item.section}</span>
+      ${item.isNew ? '<span class="ac-new">NEW</span>' : ''}
+    </div>
+  `).join('');
+  acFocusIdx = -1;
+  autocomplete.classList.add('open');
+}
+
+function selectAc(id) {
+  const g = GENES.find(x => x.id === id);
+  if (!g) return;
+  searchInput.value = g.genes[0];
+  autocomplete.classList.remove('open');
+  runSearch(g.genes[0]);
+  setTimeout(() => {
+    const row = document.querySelector(`[data-gene-id="${id}"]`);
+    if (row && !row.classList.contains('hidden-row')) {
+      if (expandedId !== id) toggleRow(id);
+    }
+  }, 150);
+}
+
+searchInput.addEventListener('input', e => {
+  runSearch(e.target.value);
+  renderAc(buildAcList(e.target.value));
+});
+searchInput.addEventListener('keydown', e => {
+  const items = autocomplete.querySelectorAll('.ac-item');
+  if (e.key === 'ArrowDown') { e.preventDefault(); acFocusIdx = Math.min(acFocusIdx+1, items.length-1); items.forEach((el,i) => el.classList.toggle('focused', i===acFocusIdx)); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); acFocusIdx = Math.max(acFocusIdx-1, 0); items.forEach((el,i) => el.classList.toggle('focused', i===acFocusIdx)); }
+  else if (e.key === 'Enter' && acFocusIdx >= 0 && items[acFocusIdx]) items[acFocusIdx].click();
+  else if (e.key === 'Escape') { autocomplete.classList.remove('open'); clearSearch(); }
+});
+searchClear.addEventListener('click', clearSearch);
+document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) autocomplete.classList.remove('open'); });
+
+// ═══ SIDEBAR SCROLL ══════════════════════════════════════════
+function scrollToSec(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  // el is a <tr> — use its offsetTop relative to table, then account for header + sticky thead
+  const STICKY_OFFSET = HH + 36; // header (56) + thead row (~36)
+  const rect = el.getBoundingClientRect();
+  const targetY = rect.top + window.scrollY - STICKY_OFFSET;
+  window.scrollTo({ top: targetY, behavior: 'smooth' });
+  document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// ═══ INIT ════════════════════════════════════════════════════
+renderAll();
+applyLang();
+
+</script>
+</body>
+</html>
